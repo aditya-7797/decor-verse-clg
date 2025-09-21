@@ -7,6 +7,7 @@ import { Eye, EyeOff, User, Mail, Lock, ArrowLeft } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 
+
 export default function Signup({ onToggleMode, onClose }) {
   const [formData, setFormData] = useState({
     username: '',

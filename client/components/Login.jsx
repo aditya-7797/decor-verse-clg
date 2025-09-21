@@ -35,8 +35,6 @@ export default function Login({ onToggleMode, onClose, onForgotPassword }) {
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('user', JSON.stringify(response.data.user));
 
-
-
       setSuccess('Login successful!');
       setError('');
       toast.success('Login successful!');

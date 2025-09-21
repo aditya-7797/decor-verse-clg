@@ -1,4 +1,6 @@
-import React from 'react';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+
 import {
   Navigation,
   Hero,
@@ -8,21 +10,76 @@ import {
   EstimateCalculator,
   Footer,
   Toaster,
-} from '../components';
+} from "../components";
+
+// Admin components
+import AdminDashboard from "../components/AdminDashboard";
+import AdminLogin from "../components/AdminLogin";
+import AdminSignup from "../components/AdminSignup";
+import ResetPassword from "../components/ResetPassword"; // Import reset password page
 
 export default function App() {
+  // Simple function to check if admin is logged in
+  const isAdminLoggedIn = () => {
+    const token = localStorage.getItem("token");
+    const admin = localStorage.getItem("admin");
+    return token && admin;
+  };
+
   return (
-    <div className="min-h-screen">
-      <Navigation />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Contact />
-        <EstimateCalculator />
-      </main>
-      <Footer />
-      <Toaster />
-    </div>
+    <Router>
+      <div className="min-h-screen">
+        {/* Public Navigation */}
+        <Navigation />
+
+        <main>
+          <Routes>
+            {/* Public routes */}
+            <Route
+              path="/"
+              element={
+                <>
+                  <Hero />
+                  <About />
+                  <Services />
+                  <Contact />
+                  <EstimateCalculator />
+                </>
+              }
+            />
+
+            {/* Admin routes */}
+            <Route
+              path="/admin/login"
+              element={
+                isAdminLoggedIn() ? <Navigate to="/admin/dashboard" /> : <AdminLogin />
+              }
+            />
+            <Route
+              path="/admin/signup"
+              element={
+                isAdminLoggedIn() ? <Navigate to="/admin/dashboard" /> : <AdminSignup />
+              }
+            />
+            <Route
+              path="/admin/dashboard"
+              element={
+                isAdminLoggedIn() ? <AdminDashboard /> : <Navigate to="/admin/login" />
+              }
+            />
+
+            {/* Reset password route (public, accessible via email link) */}
+            <Route path="/reset-password" element={<ResetPassword />} />
+
+            {/* Fallback for unknown routes */}
+            <Route path="*" element={<Navigate to="/" />} />
+          </Routes>
+        </main>
+
+        {/* Footer & global toast */}
+        <Footer />
+        <Toaster />
+      </div>
+    </Router>
   );
 }
