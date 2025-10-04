@@ -2,8 +2,13 @@ import { ArrowRight, Play, Star } from 'lucide-react';
 import { Button } from './ui/button.jsx';
 import { ImageCarousel } from './ImageCarousel';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom'; 
+
+
 
 export default function Hero() {
+
+  const navigate = useNavigate();
   return (
     <section id="home" className="pt-16 min-h-screen flex items-center bg-gradient-to-br from-background to-secondary/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -56,7 +61,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.8 }}
             >
-              <Button size="lg" className="px-8 py-6 text-lg group hover:scale-105 transition-transform">
+              <Button size="lg" className="px-8 py-6 text-lg group hover:scale-105 transition-transform" onClick={() => navigate('/design')}>
                 Start Your Project
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>

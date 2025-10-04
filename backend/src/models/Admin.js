@@ -22,3 +22,6 @@ adminSchema.methods.comparePassword = function(candidate) {
 };
 
 module.exports = mongoose.model('Admin', adminSchema);
+
+
+

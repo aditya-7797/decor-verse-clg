@@ -1,3 +1,5 @@
+// http://localhost:5000/api/requirements/submit
+
 import { useState } from 'react';
 import { Calculator, Home, Palette, Lightbulb, CheckCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card.jsx';
@@ -49,7 +51,7 @@ export default function EstimateCalculator() {
   const handleServiceChange = (serviceId, checked) => {
     setFormData(prev => ({
       ...prev,
-      services: checked 
+      services: checked
         ? [...prev.services, serviceId]
         : prev.services.filter(s => s !== serviceId)
     }));
@@ -101,7 +103,10 @@ export default function EstimateCalculator() {
               {/* Room Type */}
               <div className="space-y-2">
                 <Label>Room Type</Label>
-                <Select value={formData.roomType} onValueChange={(value) => setFormData(prev => ({ ...prev, roomType: value }))}>
+                <Select
+                  value={formData.roomType}
+                  onValueChange={(value) => setFormData(prev => ({ ...prev, roomType: value }))}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select room type" />
                   </SelectTrigger>
@@ -129,7 +134,10 @@ export default function EstimateCalculator() {
               {/* Design Style */}
               <div className="space-y-2">
                 <Label>Design Style</Label>
-                <Select value={formData.designStyle} onValueChange={(value) => setFormData(prev => ({ ...prev, designStyle: value }))}>
+                <Select
+                  value={formData.designStyle}
+                  onValueChange={(value) => setFormData(prev => ({ ...prev, designStyle: value }))}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select design style" />
                   </SelectTrigger>
@@ -146,7 +154,10 @@ export default function EstimateCalculator() {
               {/* Budget Range */}
               <div className="space-y-2">
                 <Label>Budget Range (Optional)</Label>
-                <Select value={formData.budget} onValueChange={(value) => setFormData(prev => ({ ...prev, budget: value }))}>
+                <Select
+                  value={formData.budget}
+                  onValueChange={(value) => setFormData(prev => ({ ...prev, budget: value }))}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select budget range" />
                   </SelectTrigger>
@@ -170,7 +181,7 @@ export default function EstimateCalculator() {
                     <Checkbox
                       id={service.id}
                       checked={formData.services.includes(service.id)}
-                      onCheckedChange={(checked) => handleServiceChange(service.id, !!checked)}
+                      onChange={(e) => handleServiceChange(service.id, e.target.checked)}
                     />
                     <div className="flex-1">
                       <Label htmlFor={service.id} className="cursor-pointer">
@@ -185,8 +196,8 @@ export default function EstimateCalculator() {
 
             {/* Calculate Button */}
             <div className="text-center pt-6">
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 onClick={calculateEstimate}
                 className="px-12 py-6 text-lg"
                 disabled={!formData.roomType || !formData.squareFootage || !formData.designStyle}

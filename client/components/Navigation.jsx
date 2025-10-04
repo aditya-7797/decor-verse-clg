@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { Menu, X, User, LogOut, LogIn } from 'lucide-react';
 import { Button } from './ui/button.jsx';
 import { Signup, Login, Profile, ForgotPassword } from './index.js';
+import { useNavigate } from 'react-router-dom';
+import Services from '../components/Services';
+import Contact from '../components/Contact';
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,11 +32,11 @@ export default function Navigation() {
   }, []);
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About Us', href: '#about' },
-    { name: 'Our Services', href: '#services' },
-    { name: 'Contact', href: '#contact' },
-    { name: 'Calculate Estimate', href: '#estimate' },
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/' },
+    { name: 'Our Services', href: '/services' },
+    { name: 'Contact', href: '/contact' },
+    { name: 'Calculate Estimate', href: '/design' },
   ];
 
   const handleSmoothScroll = (e, href) => {
@@ -91,7 +94,11 @@ export default function Navigation() {
               <a
                 key={item.name}
                 href={item.href}
-                onClick={(e) => handleSmoothScroll(e, item.href)}
+                onClick={(e) => {
+                  if (item.href.startsWith('#')) {
+                    handleSmoothScroll(e, item.href);
+                  }
+                }}
                 className="text-foreground hover:text-primary transition-colors duration-200 relative group cursor-pointer"
               >
                 {item.name}
@@ -169,7 +176,11 @@ export default function Navigation() {
                 <a
                   key={item.name}
                   href={item.href}
-                  onClick={(e) => handleSmoothScroll(e, item.href)}
+                  onClick={(e) => {
+                    if (item.href.startsWith('#')) {
+                      handleSmoothScroll(e, item.href);
+                    }
+                  }}
                   className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent/50 rounded-md transition-colors duration-200 cursor-pointer"
                 >
                   {item.name}

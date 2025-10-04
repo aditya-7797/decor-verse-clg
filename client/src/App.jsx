@@ -5,8 +5,6 @@ import {
   Navigation,
   Hero,
   About,
-  Services,
-  Contact,
   EstimateCalculator,
   Footer,
   Toaster,
@@ -17,6 +15,10 @@ import AdminDashboard from "../components/AdminDashboard";
 import AdminLogin from "../components/AdminLogin";
 import AdminSignup from "../components/AdminSignup";
 import ResetPassword from "../components/ResetPassword"; // Import reset password page
+import Design from "../components/Design";
+import Preference_form from "../components/Preference_form";
+import Services from "../components/Services";
+import Contact from "../components/Contact";
 
 export default function App() {
   // Simple function to check if admin is logged in
@@ -41,9 +43,9 @@ export default function App() {
                 <>
                   <Hero />
                   <About />
-                  <Services />
+                  {/* <Services />
                   <Contact />
-                  <EstimateCalculator />
+                  <EstimateCalculator /> */}
                 </>
               }
             />
@@ -73,6 +75,11 @@ export default function App() {
 
             {/* Fallback for unknown routes */}
             <Route path="*" element={<Navigate to="/" />} />
+
+            <Route path="/design" element={<Design/>} />
+            <Route path="/preferences" element={<Preference_form/>} />
+            <Route path="/services" element={<Services/>} />
+            <Route path="/contact" element={<Contact/>} />
           </Routes>
         </main>
 
