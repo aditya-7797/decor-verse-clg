@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Button } from "./ui/button.jsx";
 import { Input } from "./ui/input.jsx";
 import { Label } from "./ui/label.jsx";
+import AdminNavigation from './Admin_Navigation';
 import {
   Card,
   CardContent,
@@ -9,16 +10,18 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card.jsx";
-import { Mail, Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import axios from "axios";
 import { toast } from "sonner";
+import { Link, useNavigate } from 'react-router-dom';
 
-export default function AdminLogin({ onToggleMode, onClose }) {
+export default function AdminLogin() {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+    const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -40,15 +43,7 @@ export default function AdminLogin({ onToggleMode, onClose }) {
       setSuccess("Login successful!");
       setError("");
       toast.success("Login successful!");
-
-      // After successful signup/login
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("admin", JSON.stringify(response.data.admin));
-
-      // Navigate to dashboard
-      // window.location.href = '/admin/dashboard';
-
-      onClose();
+        navigate('/admin');
     } catch (error) {
       setError(error.response?.data?.message || "Login failed");
       setSuccess("");
@@ -58,8 +53,27 @@ export default function AdminLogin({ onToggleMode, onClose }) {
     }
   };
 
+    const handleForgotPassword = async () => {
+    if (!formData.email) {
+      toast.error('Please enter your email to reset your password');
+      return;
+    }
+
+    try {
+      const response = await axios.post('http://localhost:5000/api/auth/forgot-password', {
+        email: formData.email,
+      });
+
+      toast.success(response.data.message || 'Password reset link sent to your email');
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Failed to send password reset link');
+    }
+  };
+
   return (
     <div className="fixed inset-0 bg-white grid place-items-center z-[9999]">
+      <AdminNavigation />
+
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
           <div className="flex items-center justify-between">
@@ -67,14 +81,6 @@ export default function AdminLogin({ onToggleMode, onClose }) {
               <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
               <CardDescription>Enter your credentials to login</CardDescription>
             </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClose}
-              className="h-8 w-8 p-0"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </Button>
           </div>
         </CardHeader>
         <CardContent>
@@ -139,16 +145,19 @@ export default function AdminLogin({ onToggleMode, onClose }) {
           )}
 
           <div className="mt-4 text-center text-sm">
+             <Button
+              variant="link"
+              className="p-0 h-auto font-normal text-sm"
+              onClick={handleForgotPassword}
+            >
+              Forgot your password?
+            </Button>
             <span className="text-muted-foreground">
               Don’t have an account?{" "}
             </span>
-            <Button
-              variant="link"
-              className="p-0 h-auto font-normal"
-              onClick={onToggleMode}
-            >
+            <Link to="/admin/signup">
               Sign up
-            </Button>
+            </Link>
           </div>
         </CardContent>
       </Card>

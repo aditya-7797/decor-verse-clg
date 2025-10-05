@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { Eye, EyeOff, User, Mail, Lock, ArrowLeft } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
+import AdminNavigation from './Admin_Navigation';
 
 export default function AdminSignup({ onToggleMode, onClose }) {
   const [formData, setFormData] = useState({
@@ -60,7 +61,9 @@ localStorage.setItem('admin', JSON.stringify(response.data.admin));
   };
 
   return (
+
     <div className="fixed inset-0 bg-white grid place-items-center z-[9999]">
+      <AdminNavigation/>
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
           <div className="flex items-center justify-between">
