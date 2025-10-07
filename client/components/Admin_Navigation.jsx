@@ -1,39 +1,28 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, User, LogOut, LogIn, Home, Plus, List } from 'lucide-react';
+import { Menu, X, LogOut, Home, Plus, List } from 'lucide-react';
 import { Button } from './ui/button.jsx';
-import { Signup, Login, Profile, ForgotPassword } from './index.js';
 import { useNavigate } from 'react-router-dom';
 
 export default function AdminNavigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [authModal, setAuthModal] = useState(null);
-  const [user, setUser] = useState(null);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    const userData = localStorage.getItem('user');
-    if (token && userData) {
-      setUser(JSON.parse(userData));
+    const adminData = localStorage.getItem('admin');
+    if (adminData) {
+      setIsAdminLoggedIn(true);
+    } else {
+      setIsAdminLoggedIn(false);
     }
   }, []);
 
   const navItems = [
     { name: 'Home Page', href: '/admin', icon: Home },
-    { name: 'Add Product', href: '/admin/add-product', icon: Plus },
+    { name: 'Add Product', href: '/admin/submit_design', icon: Plus },
     { name: 'View Requirements', href: '/admin/requirements', icon: List },
-    { name: 'Design in 3D and EM', href: '/admin/3d-design', icon: List }, // Changed to Cube
+    { name: 'Design in 3D and EM', href: '/admin/3d-design', icon: List },
   ];
 
   const handleNavigation = (href) => {
@@ -41,37 +30,11 @@ export default function AdminNavigation() {
     setIsMenuOpen(false);
   };
 
-  const handleAuthModal = (modalType) => {
-    // setAuthModal(modalType); // No longer using authModal for direct routing
-    setIsMenuOpen(false);
-    if (modalType === 'login') {
-      navigate('/admin/login');
-    } else if (modalType === 'signup') {
-      navigate('/admin/signup');
-    }
-  };
-
-  const closeAuthModal = () => {
-    setAuthModal(null);
-  };
-
-  const toggleAuthMode = () => {
-    setAuthModal(authModal === 'login' ? 'signup' : 'login');
-  };
-
-  const handleForgotPassword = () => {
-    setAuthModal('forgot-password');
-  };
-
-  const handleBackToLogin = () => {
-    setAuthModal('login');
-  };
-
   const handleLogout = () => {
     localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setUser(null);
-    setIsDropdownOpen(false);
+    localStorage.removeItem('admin');
+    setIsAdminLoggedIn(false);
+    navigate('/admin/login');
   };
 
   return (
@@ -100,50 +63,35 @@ export default function AdminNavigation() {
               </Button>
             ))}
 
-            {/* Auth/Profile Section */}
+            {/* Auth Section */}
             <div className="flex items-center space-x-2 ml-4">
-              {user ? (
-                <div className="relative">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className="flex items-center space-x-2"
-                  >
-                    <User className="h-4 w-4" />
-                    <span className="hidden lg:inline">{user.name || 'Profile'}</span>
-                  </Button>
-                  {isDropdownOpen && (
-                    <div className="absolute right-0 mt-2 bg-white text-black rounded shadow-lg">
-                      <button
-                        onClick={handleLogout}
-                        className="block px-4 py-2 hover:bg-gray-200 w-full text-left"
-                      >
-                        <LogOut className="inline-block h-4 w-4 mr-2" />
-                        Logout
-                      </button>
-                    </div>
-                  )}
-                </div>
+              {isAdminLoggedIn ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleLogout}
+                  className="flex items-center space-x-2"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Logout</span>
+                </Button>
               ) : (
                 <>
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => handleAuthModal('login')} // Call handleAuthModal
+                    onClick={() => navigate('/admin/login')}
                     className="flex items-center space-x-2"
                   >
-                    <LogIn className="h-4 w-4" />
-                    <span className="hidden lg:inline">Login</span>
+                    <span>Login</span>
                   </Button>
                   <Button
                     variant="default"
                     size="sm"
-                    onClick={() => handleAuthModal('signup')} // Call handleAuthModal
+                    onClick={() => navigate('/admin/signup')}
                     className="flex items-center space-x-2"
                   >
-                    <User className="h-4 w-4" />
-                    <span className="hidden lg:inline">Sign Up</span>
+                    <span>Sign Up</span>
                   </Button>
                 </>
               )}
@@ -178,32 +126,30 @@ export default function AdminNavigation() {
                 </Button>
               ))}
 
-              {/* Mobile Auth/Profile Section */}
+              {/* Mobile Auth Section */}
               <div className="pt-2 border-t border-border mt-2">
-                {user ? (
-                  <button
+                {isAdminLoggedIn ? (
+                  <Button
                     onClick={handleLogout}
                     className="flex items-center space-x-2 w-full px-3 py-2 text-foreground hover:text-primary hover:bg-accent/50 rounded-md transition-colors duration-200"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Logout</span>
-                  </button>
+                  </Button>
                 ) : (
                   <>
-                    <button
-                      onClick={() => handleAuthModal('login')} // Call handleAuthModal
+                    <Button
+                      onClick={() => navigate('/admin/login')}
                       className="flex items-center space-x-2 w-full px-3 py-2 text-foreground hover:text-primary hover:bg-accent/50 rounded-md transition-colors duration-200"
                     >
-                      <LogIn className="h-4 w-4" />
                       <span>Login</span>
-                    </button>
-                    <button
-                      onClick={() => handleAuthModal('signup')} // Call handleAuthModal
+                    </Button>
+                    <Button
+                      onClick={() => navigate('/admin/signup')}
                       className="flex items-center space-x-2 w-full px-3 py-2 text-primary hover:bg-primary/10 rounded-md transition-colors duration-200"
                     >
-                      <User className="h-4 w-4" />
                       <span>Sign Up</span>
-                    </button>
+                    </Button>
                   </>
                 )}
               </div>
@@ -211,27 +157,6 @@ export default function AdminNavigation() {
           </div>
         )}
       </div>
-
-      {/* Auth Modals */}
-      {/*  No longer rendering modals directly, routes will handle */}
-      {/*{authModal === 'signup' && (
-        <Signup onToggleMode={toggleAuthMode} onClose={closeAuthModal} setUser={setUser} />
-      )}
-      {authModal === 'login' && (
-        <Login
-          onToggleMode={toggleAuthMode}
-          onClose={closeAuthModal}
-          onForgotPassword={handleForgotPassword}
-          setUser={setUser}
-        />
-      )}
-      {authModal === 'profile' && <Profile onClose={closeAuthModal} />}
-      {authModal === 'forgot-password' && (
-        <ForgotPassword
-          onClose={closeAuthModal}
-          onBackToLogin={handleBackToLogin}
-        />
-      )}*/}
     </nav>
   );
 }

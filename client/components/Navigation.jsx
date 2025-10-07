@@ -37,6 +37,7 @@ export default function Navigation() {
     { name: 'Our Services', href: '/services' },
     { name: 'Contact', href: '/contact' },
     { name: 'Calculate Estimate', href: '/design' },
+    { name: 'Gallery', href: '/gallery' }
   ];
 
   const handleSmoothScroll = (e, href) => {
@@ -230,7 +231,7 @@ export default function Navigation() {
           onToggleMode={toggleAuthMode} 
           onClose={closeAuthModal} 
           onForgotPassword={handleForgotPassword}
-          setUser={setUser}   // 👈 add this too
+          setUser={setUser} 
 
         />
       )}

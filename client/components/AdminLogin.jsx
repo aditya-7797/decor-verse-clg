@@ -3,6 +3,7 @@ import { Button } from "./ui/button.jsx";
 import { Input } from "./ui/input.jsx";
 import { Label } from "./ui/label.jsx";
 import AdminNavigation from './Admin_Navigation';
+
 import {
   Card,
   CardContent,
@@ -43,7 +44,7 @@ export default function AdminLogin() {
       setSuccess("Login successful!");
       setError("");
       toast.success("Login successful!");
-        navigate('/admin');
+        navigate('/admin/dashboard');
     } catch (error) {
       setError(error.response?.data?.message || "Login failed");
       setSuccess("");

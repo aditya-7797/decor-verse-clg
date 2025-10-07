@@ -19,6 +19,7 @@ import Design from "../components/Design";
 import Preference_form from "../components/Preference_form";
 import Services from "../components/Services";
 import Contact from "../components/Contact";
+import Submit_Design from "../components/Submit_Design";
 
 export default function App() {
   // Simple function to check if admin is logged in
@@ -80,6 +81,10 @@ export default function App() {
             <Route path="/preferences" element={<Preference_form/>} />
             <Route path="/services" element={<Services/>} />
             <Route path="/contact" element={<Contact/>} />
+            <Route path="/estimate-calculator" element={<EstimateCalculator/>} />
+            <Route path="/admin/submit_design" element={<Submit_Design/>} />
+
+
           </Routes>
         </main>
 
