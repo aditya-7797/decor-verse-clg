@@ -37,7 +37,7 @@ export default function Navigation() {
     { name: 'Our Services', href: '/services' },
     { name: 'Contact', href: '/contact' },
     { name: 'Calculate Estimate', href: '/design' },
-    { name: 'Gallery', href: '/gallery' }
+    { name: 'Gallery', href: '/designs' }
   ];
 
   const handleSmoothScroll = (e, href) => {

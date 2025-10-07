@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Upload, X, CheckCircle } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { motion } from 'framer-motion';
+import AdminNavigation from './Admin_Navigation';
 
 const categories = [
   'Living Room',
@@ -24,6 +25,19 @@ export default function SubmitDesign() {
     description: '',
     category: '',
   });
+
+   useEffect(() => {
+    const adminData = JSON.parse(localStorage.getItem('admin'));
+    if (adminData) {
+      setFormData(prev => ({
+        ...prev,
+        username: adminData.username || '',
+        email: adminData.email || ''
+      }));
+    }
+  }, []);
+
+
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -87,6 +101,7 @@ export default function SubmitDesign() {
 
   return (
     <section className="py-20 bg-background">
+      <AdminNavigation/>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-12"
@@ -127,6 +142,9 @@ export default function SubmitDesign() {
                     value={formData.username}
                     onChange={handleInputChange}
                     required
+                    readOnly
+                    className="bg-gray-50"
+
                   />
                 </div>
                 <div>
@@ -137,6 +155,8 @@ export default function SubmitDesign() {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
+                     readOnly
+                                      className="bg-gray-50"
                   />
                 </div>
               </div>
