@@ -5,6 +5,7 @@ import { Signup, Login, Profile, ForgotPassword } from './index.js';
 import { useNavigate } from 'react-router-dom';
 import Services from '../components/Services';
 import Contact from '../components/Contact';
+import EstimateCalculator from '../components/EstimateCalculator';
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -36,7 +37,7 @@ export default function Navigation() {
     { name: 'About Us', href: '/' },
     { name: 'Our Services', href: '/services' },
     { name: 'Contact', href: '/contact' },
-    { name: 'Calculate Estimate', href: '/design' },
+    { name: 'Calculate Estimate', href: '/calculate_estimate' },
     { name: 'Gallery', href: '/designs' }
   ];
 

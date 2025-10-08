@@ -19,7 +19,7 @@ export default function AdminNavigation() {
   }, []);
 
   const navItems = [
-    { name: 'Home Page', href: '/admin', icon: Home },
+    { name: 'Home Page', href: '/admin/dashboard', icon: Home },
     { name: 'Add Product', href: '/admin/submit_design', icon: Plus },
     { name: 'View Requirements', href: '/admin/requirements', icon: List },
     { name: 'Design in 3D and EM', href: '/admin/3d-design', icon: List },

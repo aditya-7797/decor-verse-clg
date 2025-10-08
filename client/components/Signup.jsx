@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { Eye, EyeOff, User, Mail, Lock, ArrowLeft } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 
 
 export default function Signup({ onToggleMode, onClose }) {
@@ -18,6 +19,8 @@ export default function Signup({ onToggleMode, onClose }) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -164,7 +167,7 @@ export default function Signup({ onToggleMode, onClose }) {
             <Button
               variant="link"
               className="p-0 h-auto font-normal"
-              onClick={onToggleMode}
+              onClick={()=> navigate('/login')}
             >
               Sign in
             </Button>

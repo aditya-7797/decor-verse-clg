@@ -66,7 +66,7 @@ export default function Hero() {
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
               
-              <Button variant="outline" size="lg" className="px-8 py-6 text-lg group hover:scale-105 transition-transform">
+              <Button variant="outline" size="lg" className="px-8 py-6 text-lg group hover:scale-105 transition-transform" onClick={() => navigate('/designs')}>
                 <Play className="mr-2 w-5 h-5" />
                 Watch Our Work
               </Button>

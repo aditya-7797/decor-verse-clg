@@ -10,21 +10,34 @@ import {
   Toaster,
 } from "../components";
 
-// Admin components
 import AdminDashboard from "../components/AdminDashboard";
 import AdminLogin from "../components/AdminLogin";
+import Login from "../components/Login";
+import Signup from "../components/Signup";
 import AdminSignup from "../components/AdminSignup";
-import ResetPassword from "../components/ResetPassword"; // Import reset password page
+import ResetPassword from "../components/ResetPassword";
 import Design from "../components/Design";
 import Preference_form from "../components/Preference_form";
 import Services from "../components/Services";
 import Contact from "../components/Contact";
 import Submit_Design from "../components/Submit_Design";
-import CategoryGrid from '../components/CategoryGrid';
-import CategoryDesign from '../components/CategoryDesign';
+import CategoryGrid from "../components/CategoryGrid";
+import CategoryDesign from "../components/CategoryDesign";
+import CalculateEstimate from "../components/Estimation_Page";
+
+
+// Reusable ProtectedRoute wrapper
+const ProtectedRoute = ({ element }) => {
+  const token = localStorage.getItem("token");
+  return token ? element : <Navigate to="/login" />;
+};
+
+const ProtectedRouteAdmin = ({ element }) => {
+  const token = localStorage.getItem("token");
+  return token ? element : <Navigate to="/admin/login" />;
+};
 
 export default function App() {
-  // Simple function to check if admin is logged in
   const isAdminLoggedIn = () => {
     const token = localStorage.getItem("token");
     const admin = localStorage.getItem("admin");
@@ -33,67 +46,69 @@ export default function App() {
 
   return (
     <Router>
-      <div className="min-h-screen">
-        {/* Public Navigation */}
+      <div className="min-h-screen flex flex-col">
         <Navigation />
 
-        <main>
+        <main className="flex-grow">
           <Routes>
-            {/* Public routes */}
+            {/* -------- PUBLIC ROUTES -------- */}
             <Route
               path="/"
               element={
                 <>
                   <Hero />
                   <About />
-                  {/* <Services />
-                  <Contact />
-                  <EstimateCalculator /> */}
+                 
                 </>
               }
             />
 
-            {/* Admin routes */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="admin/signup" element={<AdminSignup />} />
+             <Route path="/services" element={<Services />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/designs" element={<CategoryGrid />} />
+            <Route path="/designs/:category" element={<CategoryDesign />} />
+            {/* <Route path="/estimate_calculator" element={<EstimateCalculator />} /> */}
+
+            {/* -------- PROTECTED ROUTES -------- */}
             <Route
-              path="/admin/login"
-              element={
-                isAdminLoggedIn() ? <Navigate to="/admin/dashboard" /> : <AdminLogin />
-              }
+              path="/design"
+              element={<ProtectedRoute element={<Design />} />}
             />
             <Route
-              path="/admin/signup"
-              element={
-                isAdminLoggedIn() ? <Navigate to="/admin/dashboard" /> : <AdminSignup />
-              }
+              path="/preferences"
+              element={<ProtectedRoute element={<Preference_form />} />}
             />
+            <Route
+              path="/estimate_calculator"
+              element={<ProtectedRoute element={<CalculateEstimate />} />}
+            />
+
+            {/* -------- ADMIN ROUTES -------- */}
             <Route
               path="/admin/dashboard"
               element={
-                isAdminLoggedIn() ? <AdminDashboard /> : <Navigate to="/admin/login" />
+                isAdminLoggedIn() ? (
+                  <AdminDashboard />
+                ) : (
+                  <Navigate to="/admin/login" />
+                )
               }
             />
+            <Route
+              path="/admin/submit_design"
+              element={<ProtectedRouteAdmin element={<Submit_Design />} />}
+            />
 
-            {/* Reset password route (public, accessible via email link) */}
-            <Route path="/reset-password" element={<ResetPassword />} />
-
-            {/* Fallback for unknown routes */}
+            {/* -------- FALLBACK -------- */}
             <Route path="*" element={<Navigate to="/" />} />
-
-            <Route path="/design" element={<Design/>} />
-            <Route path="/preferences" element={<Preference_form/>} />
-            <Route path="/services" element={<Services/>} />
-            <Route path="/contact" element={<Contact/>} />
-            <Route path="/estimate-calculator" element={<EstimateCalculator/>} />
-            <Route path="/admin/submit_design" element={<Submit_Design/>} />
-              <Route path="/designs" element={<CategoryGrid />} />
-      <Route path="/designs/:category" element={<CategoryDesign />} />
-
-
-
           </Routes>
         </main>
 
-        {/* Footer & global toast */}
         <Footer />
         <Toaster />
       </div>
