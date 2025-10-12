@@ -9,6 +9,12 @@ const estimateSchema = new mongoose.Schema({
   style: String,
   contact: String,
   date: { type: Date, default: Date.now },
+  referenceImages: [
+    {
+      data: Buffer,
+      contentType: String,
+    },
+  ],
 });
 
 module.exports = mongoose.model("Estimate", estimateSchema);

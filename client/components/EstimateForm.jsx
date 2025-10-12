@@ -40,6 +40,7 @@ export default function EstimateForm() {
     sqft: "",
     style: "",
     contact: "",
+    referenceImages: [],
   });
 
   useEffect(() => {
@@ -69,40 +70,42 @@ export default function EstimateForm() {
     });
   };
 
+  const handleImageUpload = (e) => {
+  const files = Array.from(e.target.files).slice(0, 5); // limit to 5 images
+  const previews = files.map((file) => URL.createObjectURL(file));
+  setFormData((prev) => ({
+    ...prev,
+    referenceImages: files, // store actual files for upload
+    previews, // store previews separately
+  }));
+};
+
+
   const handleSubmit = async () => {
   try {
+    const formDataToSend = new FormData();
+
+    formDataToSend.append("username", formData.username);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("sqft", formData.sqft);
+    formDataToSend.append("style", formData.style);
+    formDataToSend.append("contact", formData.contact);
+    formDataToSend.append("selectedRooms", JSON.stringify(formData.rooms));
+    formDataToSend.append("selectedUnits", JSON.stringify(formData.units));
+
+    formData.referenceImages.forEach((file) => {
+      formDataToSend.append("referenceImages", file);
+    });
+
     const response = await fetch("http://localhost:5000/api/estimate", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        username: formData.username,
-        email: formData.email,
-        selectedRooms: formData.rooms,
-        selectedUnits: formData.units,
-        sqft: formData.sqft,
-        style: formData.style,
-        contact: formData.contact,
-      }),
+      body: formDataToSend, // no headers here, FormData sets them automatically
     });
 
     if (!response.ok) throw new Error("Failed to submit estimate");
 
-    const data = await response.json();
-    alert(`✅ Estimate submitted successfully! Reference ID: ${data._id}`);
-
-    // Reset form and UI
-    setStep(0);
-    setFormData({
-      username: "",
-      email: "",
-      rooms: [],
-      units: [],
-      sqft: "",
-      style: "",
-      contact: "",
-    });
+    await response.json();
+    setStep(8); // ✅ Go to thank-you screen
   } catch (error) {
     console.error("Error:", error);
     alert("❌ Something went wrong. Please try again later.");
@@ -247,8 +250,42 @@ export default function EstimateForm() {
           </>
         )}
 
-        {/* Step 6: Contact */}
+        {/* Step 6: Reference Images */}
         {step === 6 && (
+  <>
+    <h2 className="text-3xl mb-4">Add Reference Images (Optional)</h2>
+    <p className="text-gray-300 mb-4">
+      You can upload up to 5 images to help us understand your preferences better.
+    </p>
+
+    {/* File Input */}
+    <input
+      type="file"
+      accept="image/*"
+      multiple
+      onChange={handleImageUpload}
+      className="mb-4 cursor-pointer"
+    />
+
+    {/* Image Previews */}
+    <div className="flex flex-wrap gap-4 justify-center">
+      {(formData.previews || []).map((src, idx) => (
+        <img
+          key={idx}
+          src={src}
+          alt={`reference-${idx}`}
+          className="h-24 w-24 object-cover rounded-lg border border-gray-600"
+        />
+      ))}
+    </div>
+
+    <Button onClick={() => setStep(7)}>Next</Button>
+  </>
+)}
+
+
+        {/* Step 7: Contact */}
+        {step === 7 && (
           <>
             <h2 className="text-3xl mb-6">Almost Done!</h2>
             <p className="text-gray-300 mb-4">
@@ -265,6 +302,40 @@ export default function EstimateForm() {
               Submit
             </Button>
           </>
+        )}
+
+        {/* Step 8: Thank You Screen */}
+        {step === 8 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="space-y-6 text-center"
+          >
+            <h2 className="text-4xl font-semibold text-green-400">
+              🎉 Thank You!
+            </h2>
+            <p className="text-lg text-gray-300">
+              Thanks for contacting us! Our team will get in touch with you shortly with your estimate details.
+            </p>
+            <Button
+              className="mt-4"
+              onClick={() => {
+                setStep(0);
+                setFormData({
+                  username: "",
+                  email: "",
+                  rooms: [],
+                  units: [],
+                  sqft: "",
+                  style: "",
+                  contact: "",
+                  referenceImages: [],
+                });
+              }}
+            >
+              Back to Home
+            </Button>
+          </motion.div>
         )}
       </motion.div>
     </section>

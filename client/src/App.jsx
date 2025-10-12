@@ -5,7 +5,6 @@ import {
   Navigation,
   Hero,
   About,
-  EstimateCalculator,
   Footer,
   Toaster,
 } from "../components";

@@ -34,11 +34,13 @@ export default function Navigation() {
 
   const navItems = [
     { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/' },
+    // { name: 'About Us', href: '/' },
+        { name: 'Gallery', href: '/designs' },
+            { name: 'Calculate Estimate', href: '/estimate_calculator' },
+
+
     { name: 'Our Services', href: '/services' },
-    { name: 'Contact', href: '/contact' },
-    { name: 'Calculate Estimate', href: '/calculate_estimate' },
-    { name: 'Gallery', href: '/designs' }
+    { name: 'Contact', href: '/contact' }
   ];
 
   const handleSmoothScroll = (e, href) => {
