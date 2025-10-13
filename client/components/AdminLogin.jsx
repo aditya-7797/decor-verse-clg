@@ -38,7 +38,7 @@ export default function AdminLogin() {
         formData
       );
 
-      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("admin_token", response.data.token);
       localStorage.setItem("admin", JSON.stringify(response.data.admin));
 
       setSuccess("Login successful!");

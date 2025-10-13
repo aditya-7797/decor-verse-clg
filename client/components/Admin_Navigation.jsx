@@ -31,7 +31,7 @@ export default function AdminNavigation() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
+    localStorage.removeItem('admin_token');
     localStorage.removeItem('admin');
     setIsAdminLoggedIn(false);
     navigate('/admin/login');

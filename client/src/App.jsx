@@ -32,13 +32,13 @@ const ProtectedRoute = ({ element }) => {
 };
 
 const ProtectedRouteAdmin = ({ element }) => {
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("admin_token");
   return token ? element : <Navigate to="/admin/login" />;
 };
 
 export default function App() {
   const isAdminLoggedIn = () => {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("admin_token");
     const admin = localStorage.getItem("admin");
     return token && admin;
   };
