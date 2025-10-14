@@ -3,6 +3,8 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const requirementsRoutes = require("./src/routes/requirements");
+const reviewRoutes = require("./src/routes/reviewRoutes");
+
 
 dotenv.config();
 
@@ -28,6 +30,7 @@ app.use('/api/auth', require('./src/routes/auth'));
 app.use("/api/requirements", requirementsRoutes);
 app.use('/api/designs', require('./src/routes/designs'));
 app.use('/api/estimate', require('./src/routes/estimate'));
+app.use("/api/reviews", reviewRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
