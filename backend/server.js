@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const requirementsRoutes = require("./src/routes/requirements");
 const reviewRoutes = require("./src/routes/reviewRoutes");
+const contactRoutes = require("./src/routes/contactRoutes");
 
 
 dotenv.config();
@@ -31,6 +32,7 @@ app.use("/api/requirements", requirementsRoutes);
 app.use('/api/designs', require('./src/routes/designs'));
 app.use('/api/estimate', require('./src/routes/estimate'));
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/contact", contactRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

@@ -6,10 +6,31 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import EstimateForm from "../components/EstimateForm.jsx";
 import Review_Section from "../components/Review_Section.jsx";
+import axios from "axios";
 
 export default function Hero() {
   const navigate = useNavigate();
   const [showEstimate, setShowEstimate] = useState(false);
+   const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    rating: "",
+    review: "",
+  });
+
+    const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post("http://localhost:5000/api/reviews", formData);
+      setFormData({ username: "", email: "", rating: "", review: "" });
+      alert("Review submitted successfully!");
+    } catch (error) {
+      console.error("Error submitting review:", error);
+      alert("Error submitting review. Please try again.");
+    }
+  };
+
+
 
   // Show popup 30s after visiting
   useEffect(() => {
@@ -173,10 +194,146 @@ export default function Hero() {
         </AnimatePresence>
       </section>
 
-      {/* ================== REVIEWS SECTION ================== */}
-      <section id="reviews" className="bg-white text-black py-16">
-        <Review_Section />
-      </section>
+   <section id="reviews" className="bg-white text-black py-20">
+      <div className="max-w-7xl mx-auto px-7">
+        <h2 className="text-4xl font-extrabold text-center mb-16 tracking-wide border-b-4 border-black inline-block pb-2">
+          Our Happy Customers
+        </h2>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          {/* ================= LEFT SIDE (REVIEWS) ================= */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* 1️⃣ Snehal */}
+            <div className="bg-white p-6 rounded-2xl border border-gray-300 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 className="font-semibold text-lg mb-1">SNEHAL</h3>
+              <p className="text-sm text-gray-500 mb-3">
+                1 review • 04 Nov 2024
+              </p>
+              <p className="text-gray-800 leading-relaxed mb-4">
+                I am completely impressed with their professionalism and
+                customer service. Definitely value for money. Efficiency and
+                punctuality are hallmarks of their service. I highly recommend
+                this to all.
+              </p>
+              <p className="font-semibold text-black">★★★★★</p>
+            </div>
+
+            {/* 2️⃣ Pranoti Jadhav */}
+            <div className="bg-white p-6 rounded-2xl border border-gray-300 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 className="font-semibold text-lg mb-1">PRANOTI JADHAV</h3>
+              <p className="text-sm text-gray-500 mb-3">
+                1 review • 08 Nov 2024
+              </p>
+              <p className="text-gray-800 leading-relaxed mb-4">
+                They provide good service, also work completed within time with
+                quality & rate is also affordable. I am so happy with their work
+                performance.
+              </p>
+              <p className="font-semibold text-black">★★★★★</p>
+            </div>
+
+            {/* 3️⃣ Gowthami Reddy */}
+            <div className="bg-white p-6 rounded-2xl border border-gray-300 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 className="font-semibold text-lg mb-1">GOWTHAMI REDDY</h3>
+              <p className="text-sm text-gray-500 mb-3">
+                3 reviews • 15 Nov 2024
+              </p>
+              <p className="text-gray-800 leading-relaxed mb-4">
+                All types of interior solutions at one point, which I gotta say
+                — very best!
+              </p>
+              <p className="font-semibold text-black">★★★★★</p>
+            </div>
+
+            {/* 4️⃣ Kiran Bansode */}
+            <div className="bg-white p-6 rounded-2xl border border-gray-300 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 className="font-semibold text-lg mb-1">KIRAN BANSODE</h3>
+              <p className="text-sm text-gray-500 mb-3">
+                1 review • 04 Nov 2024
+              </p>
+              <p className="text-gray-800 leading-relaxed mb-4">
+                Product very nice, good quality, build quality is excellent at a
+                low price.
+              </p>
+              <p className="font-semibold text-black">★★★★★</p>
+            </div>
+          </div>
+
+          {/* ================= RIGHT SIDE (FORM) ================= */}
+          <div className="bg-black text-white p-10 rounded-2xl shadow-xl transition-all duration-300">
+            <h3 className="text-3xl font-semibold mb-6 text-center border-b border-white pb-3">
+              Submit Your Review
+            </h3>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <input
+                type="text"
+                placeholder="Your Name"
+                value={formData.username}
+                onChange={(e) =>
+                  setFormData({ ...formData, username: e.target.value })
+                }
+                required
+                className="w-full px-4 py-3 rounded-lg text-black border border-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
+              />
+
+              <input
+                type="email"
+                placeholder="Your Email"
+                value={formData.email}
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
+                required
+                className="w-full px-4 py-3 rounded-lg text-black border border-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
+              />
+
+              <select
+                value={formData.rating}
+                onChange={(e) =>
+                  setFormData({ ...formData, rating: e.target.value })
+                }
+                required
+                className="w-full px-4 py-3 rounded-lg text-black border border-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
+              >
+                <option value="">Select Rating</option>
+                <option value="1">1 ★</option>
+                <option value="2">2 ★★</option>
+                <option value="3">3 ★★★</option>
+                <option value="4">4 ★★★★</option>
+                <option value="5">5 ★★★★★</option>
+              </select>
+
+              <textarea
+                placeholder="Write your review..."
+                value={formData.review}
+                onChange={(e) =>
+                  setFormData({ ...formData, review: e.target.value })
+                }
+                required
+                className="w-full px-4 py-3 rounded-lg text-black border border-gray-400 focus:outline-none focus:ring-2 focus:ring-white min-h-[100px]"
+              ></textarea>
+
+              <button
+                type="submit"
+                className="w-full bg-white text-black py-3 rounded-lg font-semibold hover:bg-gray-200 transition-all"
+              >
+                Submit Review
+              </button>
+            </form>
+          </div>
+        </div>
+        <div className="text-center mt-6">
+  <button
+    onClick={() => window.location.href = "/reviews"}
+    className="px-6 py-3 border-2 border-black text-black rounded-lg font-semibold hover:bg-black hover:text-white transition-all duration-300"
+  >
+    View All Reviews
+  </button>
+</div>
+
+      </div>
+    </section>
     </>
   );
 }

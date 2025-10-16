@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card.jsx';
@@ -17,12 +17,55 @@ export default function Contact() {
     message: ''
   });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Simulate form submission
-    toast.success('Thank you! We\'ll get back to you within 24 hours.');
-    setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-  };
+  // Auto-fetch user info from localStorage when component mounts
+useEffect(() => {
+  const storedUser = localStorage.getItem("user");
+  if (storedUser) {
+    const parsedUser = JSON.parse(storedUser);
+    setFormData((prev) => ({
+      ...prev,
+      name: parsedUser.name || "",
+      email: parsedUser.email || "",
+    }));
+  }
+}, []);
+
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    const response = await fetch("http://localhost:5000/api/contact", {
+
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+      toast.success("Thank you! We'll get back to you within 24 hours.");
+      // Reset form but keep logged-in user details if available
+      const storedUser = localStorage.getItem("user");
+      let name = "", email = "";
+      if (storedUser) {
+        const parsedUser = JSON.parse(storedUser);
+        name = parsedUser.name || "";
+        email = parsedUser.email || "";
+      }
+      setFormData({ name, email, phone: "", subject: "", message: "" });
+    } else {
+      toast.error(result.error || "Something went wrong. Please try again.");
+    }
+  } catch (err) {
+    console.error("Error submitting form:", err);
+    toast.error("Failed to send message. Please check your connection.");
+  }
+};
+
 
   const handleChange = (e) => {
     setFormData(prev => ({
@@ -97,14 +140,16 @@ export default function Contact() {
                       viewport={{ once: true }}
                     >
                       <Label htmlFor="name">Full Name</Label>
-                      <Input
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="Your full name"
-                        required
-                      />
+                     <Input
+  id="name"
+  name="name"
+  value={formData.name}
+  onChange={handleChange}
+  placeholder="Your full name"
+  required
+  readOnly={!!formData.name}   // 👈 disables editing if pre-filled
+/>
+
                     </motion.div>
                     <motion.div
                       className="space-y-2"
@@ -115,14 +160,16 @@ export default function Contact() {
                     >
                       <Label htmlFor="email">Email Address</Label>
                       <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="your.email@example.com"
-                        required
-                      />
+  id="email"
+  name="email"
+  type="email"
+  value={formData.email}
+  onChange={handleChange}
+  placeholder="your.email@example.com"
+  required
+  readOnly={!!formData.email}
+/>
+
                     </motion.div>
                   </div>
 

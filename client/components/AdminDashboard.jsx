@@ -17,7 +17,7 @@ export default function AdminDashboard() {
 
   const actions = [
     { name: 'Add Products', route: '/admin/add_product' },
-    { name: 'View Contact Requests', route: '/admin/contact-requests' },
+    { name: 'View Contact Requests', route: '/admin/contacts' },
     { name: 'View Estimate Requests', route: '/admin/estimate-requests' },
     { name: 'View Design Requests', route: '/admin/design-requests' },
     { name: 'Manage Employees', route: '/admin/employees' },
