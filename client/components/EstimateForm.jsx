@@ -5,30 +5,43 @@ import { Input } from "./ui/input";
 import { Card } from "./ui/card";
 
 const roomOptions = [
-  { name: "Living Room", img: "https://i.imgur.com/7n4o7z1.jpg" },
-  { name: "Bedroom", img: "https://i.imgur.com/KPL6n5G.jpg" },
-  { name: "Kids Room", img: "https://i.imgur.com/jS4xWfH.jpg" },
-  { name: "Bathroom", img: "https://i.imgur.com/hsAvL9R.jpg" },
-  { name: "Toilet", img: "https://i.imgur.com/B6h8iyB.jpg" },
-  { name: "Drawing Room", img: "https://i.imgur.com/3wC3WGb.jpg" },
-  { name: "Dry Balcony", img: "https://i.imgur.com/NRq7y2F.jpg" },
+  { name: "Living Room", img: "https://homedesigns.ai/go/wp-content/uploads/2024/05/minimalist-living-room.png" },
+  { name: "Bedroom",    img: "https://www.decorpot.com/images/1424188992stylish-bedroom-decor-and-interior-tips.jpg" },
+  { name: "Kids Room",  img: "https://lefreddo.com/wp-content/uploads/2021/01/kids-room-wall-decor-ideas.jpg" },
+  { name: "Bathroom",   img: "https://i.pinimg.com/564x/b6/7e/29/b67e299b5056aed7670acd30a9705df8.jpg" },
+  { name: "Toilet",     img: "https://images.livspace-cdn.com/w:3840/plain/https://d3gq2merok8n5r.cloudfront.net/abhinav/ond-1634120396-Obfdc/jas-2025-1760068889-zkLop/bathroom-1760072958-sPVu6/br-5-1760072970-Hdlao.jpg" },
+  { name: "Drawing Room", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHnhUXPhOfWBQxinC2cdgHFXi9zX_YS9qUwA&s" },
+  { name: "Dry Balcony",  img: "https://media.designcafe.com/wp-content/uploads/2021/09/09093747/laundry-room-design-in-balcony.jpg" }
 ];
 
 const unitOptions = [
-  { name: "TV Unit", img: "https://i.imgur.com/fx0h1zF.jpg" },
-  { name: "Kitchen Trolley", img: "https://i.imgur.com/tUexQAn.jpg" },
-  { name: "Cupboard", img: "https://i.imgur.com/YZlHwKh.jpg" },
-  { name: "Bed", img: "https://i.imgur.com/BfXMcHT.jpg" },
-  { name: "Shoe Rack", img: "https://i.imgur.com/nrZXPHB.jpg" },
-  { name: "Mirror Unit", img: "https://i.imgur.com/FyF5P1N.jpg" },
-  { name: "Washbasin Counter", img: "https://i.imgur.com/3j3Z5ZP.jpg" },
+  { name: "TV Unit",              img: "https://homzinterio.in/wp-content/uploads/2025/06/Scandinavian-Modern-TV-Unit-Design.webp" },
+  { name: "Kitchen Trolley",       img: "https://www.asenseinterior.com/assets/uploads/bcc296bdb114899353646713858d6ed3.jpg" },
+  { name: "Cupboard",             img: "https://images.woodenstreet.de/image/cache/data/wardrobes-mdf/zyra-4-door-wardrobe-without-mirror-gothic-grey-classic-oak-finish/new-logo/1-750x650.jpg" },
+  { name: "Bed",                  img: "https://woodentwist.com/cdn/shop/products/untitled.1274.jpg?v=1743288748" },
+  { name: "Shoe Rack",            img: "https://www.squaro.in/cdn/shop/files/3f62913981fdb4a71cc979bcbb8eb19a_326d8bfc-c74f-43af-917c-d4e0b12bf280.jpg?v=1723968794" },
+  { name: "Mirror Unit",          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq4d8HSS5GeR_7viu2MzTS1UDLuH6x6SvHjw&s" },
+  { name: "Washbasin Counter",    img: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=400&q=80" },
+
+  // **NEW ADDITIONS**
+  { name: "Dining Table & Chairs", img: "https://www.decornation.in/wp-content/uploads/2020/03/solid-wood-dining-table-2.jpg" },
+  { name: "Wardrobe",             img: "https://www.decorpot.com/images/152739515815-stunning-sliding-door-wardrobe-designs-2023-for-your-bedroom.jpg" },
+  { name: "Sofa",   img: "https://images.woodenstreet.de/image/cache/data/fabric-sofa/Mellisa-fabric-sofa/new-logo/3-seater/teak/1-750x650.jpg" },
+  { name: "Office Desk Unit",     img: "https://images-cdn.ubuy.co.in/677455f80c358723b03438b3-71-inch-large-simple-computer-desk.jpg" }
 ];
 
 const styleOptions = [
-  { name: "Modern", img: "https://i.imgur.com/yZK2SRL.jpg" },
-  { name: "Classical", img: "https://i.imgur.com/jV0HTEW.jpg" },
-  { name: "Contemporary", img: "https://i.imgur.com/9rnkSXY.jpg" },
+  { name: "Modern",        img: "https://www.ortalheat.com/hubfs/Corner%20RS%20110H%20Design%20Orly%20Dekter%2C%20Footage%20by%20Oded%20Smadar%206.jpg" },
+  { name: "Classical",     img: "https://www.cyruscrafts.com/img/cms/blog/classic-interior-design/classic-home-design.jpg" },
+  { name: "Contemporary",  img: "https://www.andacademy.com/resources/wp-content/uploads/2024/05/image1.webp" },
+
+  // **NEW ADDITIONS**
+  { name: "Minimalist",    img: "https://www.andacademy.com/resources/wp-content/uploads/2024/04/2-1.webp" },
+  { name: "Industrial",    img: "https://cdn.prod.website-files.com/6334a8d89862a1cc15eae9e1/64c962af89055d7b83721cf6_18cf8cfa.jpeg" },
+  { name: "Scandinavian",  img: "https://assets.vogue.com/photos/675acd5e1e16d14435474635/master/w_2560%2Cc_limit/GettyImages-1436398636.jpg" },
+  { name: "Luxurious",     img: "https://chiedesign.in/wp-content/uploads/2022/05/Luxury-Interior-Design-Living-Room-1080x675.jpg" }
 ];
+
 
 export default function EstimateForm() {
   const [step, setStep] = useState(0);
@@ -171,14 +184,14 @@ export default function EstimateForm() {
               {roomOptions.map((room) => (
                 <Card
                   key={room.name}
-                  className={`cursor-pointer border-2 ${
+                  className={`cursor-pointer border-1.5 ${
                     formData.rooms.includes(room.name)
                       ? "border-white"
                       : "border-gray-700"
                   }`}
                   onClick={() => handleSelect("rooms", room.name)}
                 >
-                  <img src={room.img} alt={room.name} className="h-28 w-full object-cover" />
+                  <img src={room.img} alt={room.name} className="h-40 w-full object-cover" />
                   <p className="py-2 text-sm">{room.name}</p>
                 </Card>
               ))}
@@ -202,7 +215,7 @@ export default function EstimateForm() {
                   }`}
                   onClick={() => handleSelect("units", unit.name)}
                 >
-                  <img src={unit.img} alt={unit.name} className="h-28 w-full object-cover" />
+                  <img src={unit.img} alt={unit.name} className="h-32 w-full object-cover" />
                   <p className="py-2 text-sm">{unit.name}</p>
                 </Card>
               ))}
@@ -241,7 +254,7 @@ export default function EstimateForm() {
                   }`}
                   onClick={() => handleSelect("style", style.name)}
                 >
-                  <img src={style.img} alt={style.name} className="h-28 w-full object-cover" />
+                  <img src={style.img} alt={style.name} className="h-32 w-full object-cover" />
                   <p className="py-2 text-sm">{style.name}</p>
                 </Card>
               ))}

@@ -22,6 +22,7 @@ export default function AdminLogin() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  
     const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -44,7 +45,7 @@ export default function AdminLogin() {
       setSuccess("Login successful!");
       setError("");
       toast.success("Login successful!");
-        navigate('/admin/dashboard');
+      navigate('/admin/dashboard');
     } catch (error) {
       setError(error.response?.data?.message || "Login failed");
       setSuccess("");

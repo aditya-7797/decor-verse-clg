@@ -14,8 +14,38 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0',
     description: 'Cozy bedroom interiors'
   },
-  // Add more categories with their respective images
+  {
+    name: 'Kitchen',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c',
+    description: 'Stylish and functional kitchen layouts'
+  },
+  {
+    name: 'Bathroom',
+    image: 'https://images.unsplash.com/photo-1598300059973-1dff7b10c3e5',
+    description: 'Modern and clean bathroom designs'
+  },
+  {
+    name: 'Office',
+    image: 'https://images.unsplash.com/photo-1603791440384-56cd371ee9a7',
+    description: 'Ergonomic and productive office spaces'
+  },
+  {
+    name: 'Outdoor',
+    image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6',
+    description: 'Beautiful outdoor and garden setups'
+  },
+  {
+    name: 'Kids Room',
+    image: 'https://images.unsplash.com/photo-1600585154340-1b2a2f6de5f0',
+    description: 'Fun and colorful kids room designs'
+  },
+  {
+    name: 'Dining Room',
+    image: 'https://images.unsplash.com/photo-1598300059973-8b2eaf12b5a9',
+    description: 'Elegant dining room setups'
+  }
 ];
+
 
 export default function CategoryGrid() {
   const navigate = useNavigate();

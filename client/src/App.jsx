@@ -21,6 +21,9 @@ import Review_Section from "../components/Review_Section";
 import Design from "../components/Design";
 import Preference_form from "../components/Preference_form";
 import CalculateEstimate from "../components/Estimation_Page";
+import ChatPage from "../components/ChatPage";
+import AdminChatPage from "../components/AdminChatPage";
+import AllChats from "../components/AllChats";
 
 // 🧩 Components (Admin)
 import AdminLogin from "../components/AdminLogin";
@@ -29,6 +32,8 @@ import AdminDashboard from "../components/AdminDashboard";
 import Submit_Design from "../components/Submit_Design";
 import AllContacts from "../components/AllContacts";
 import AdminNavigation from "../components/Admin_Navigation";
+import AdminEstimateRequests from "../components/AdminEstimateRequests";
+import AdminDesignMessages from "../components/AdminDesignMessages";
 
 // 🔒 Protected Routes
 const ProtectedRoute = ({ element }) => {
@@ -95,6 +100,8 @@ export default function App() {
           <Route path="/designs" element={<CategoryGrid />} />
           <Route path="/designs/:category" element={<CategoryDesign />} />
           <Route path="/reviews" element={<Review_Section />} />
+          <Route path="/chat" element={<ChatPage />} />
+
 
           {/* 🔒 Protected User Routes */}
           <Route
@@ -131,6 +138,11 @@ export default function App() {
             path="/admin/contacts"
             element={<ProtectedRouteAdmin element={<AllContacts />} />}
           />
+           <Route path="/admin/all_chats" element={<AllChats />} />
+        <Route path="/admin/chat/:userId" element={<AdminChatPage />} />
+        <Route path="/admin/estimate_requests" element={<AdminEstimateRequests />} />
+        <Route path="/admin/design_messages" element={<AdminDesignMessages />} />
+
 
           {/* ================= FALLBACK ================= */}
           <Route path="*" element={<Navigate to="/" />} />

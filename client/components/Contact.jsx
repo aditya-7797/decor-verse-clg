@@ -1,76 +1,74 @@
-import { useState, useEffect } from 'react';
-import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card.jsx';
-import { Button } from './ui/button.jsx';
-import { Input } from './ui/input.jsx';
-import { Textarea } from './ui/textarea.jsx';
-import { Label } from './ui/label.jsx';
-import { toast } from 'sonner';
+import { useState, useEffect } from "react";
+import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
+import { motion } from "framer-motion";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card.jsx";
+import { Button } from "./ui/button.jsx";
+import { Input } from "./ui/input.jsx";
+import { Textarea } from "./ui/textarea.jsx";
+import { Label } from "./ui/label.jsx";
+import { toast } from "sonner";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: ''
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
   });
 
   // Auto-fetch user info from localStorage when component mounts
-useEffect(() => {
-  const storedUser = localStorage.getItem("user");
-  if (storedUser) {
-    const parsedUser = JSON.parse(storedUser);
-    setFormData((prev) => ({
-      ...prev,
-      name: parsedUser.name || "",
-      email: parsedUser.email || "",
-    }));
-  }
-}, []);
-
-
-const handleSubmit = async (e) => {
-  e.preventDefault();
-
-  try {
-    const response = await fetch("http://localhost:5000/api/contact", {
-
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    });
-
-    const result = await response.json();
-
-    if (response.ok) {
-      toast.success("Thank you! We'll get back to you within 24 hours.");
-      // Reset form but keep logged-in user details if available
-      const storedUser = localStorage.getItem("user");
-      let name = "", email = "";
-      if (storedUser) {
-        const parsedUser = JSON.parse(storedUser);
-        name = parsedUser.name || "";
-        email = parsedUser.email || "";
-      }
-      setFormData({ name, email, phone: "", subject: "", message: "" });
-    } else {
-      toast.error(result.error || "Something went wrong. Please try again.");
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      const parsedUser = JSON.parse(storedUser);
+      setFormData((prev) => ({
+        ...prev,
+        name: parsedUser.name || "",
+        email: parsedUser.email || "",
+      }));
     }
-  } catch (err) {
-    console.error("Error submitting form:", err);
-    toast.error("Failed to send message. Please check your connection.");
-  }
-};
+  }, []);
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        toast.success("Thank you! We'll get back to you within 24 hours.");
+        // Reset form but keep logged-in user details if available
+        const storedUser = localStorage.getItem("user");
+        let name = "",
+          email = "";
+        if (storedUser) {
+          const parsedUser = JSON.parse(storedUser);
+          name = parsedUser.name || "";
+          email = parsedUser.email || "";
+        }
+        setFormData({ name, email, phone: "", subject: "", message: "" });
+      } else {
+        toast.error(result.error || "Something went wrong. Please try again.");
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      toast.error("Failed to send message. Please check your connection.");
+    }
+  };
 
   const handleChange = (e) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     }));
   };
 
@@ -78,27 +76,30 @@ const handleSubmit = async (e) => {
     {
       icon: Phone,
       title: "Call Us",
-      content: "+91 98765 43210",
-      description: "Mon-Sat 9AM-7PM"
+      content: "+91 8459487001  +91 9822270995",
+      description: "Mon-Sat 9AM-7PM",
+      link: "tel:+918459487001", // Primary number as clickable link
     },
     {
       icon: Mail,
       title: "Email Us",
-      content: "info@shivaminteriors.com",
-      description: "We reply within 24 hours"
+      content: "sktkit1@gmail.com",
+      description: "We reply within 24 hours",
+      link: "mailto:sktkit1@gmail.com",
     },
     {
       icon: MapPin,
       title: "Visit Us",
-      content: "123 Design Street, Interior City",
-      description: "IN 110001"
+      content: "1Islmapur MIDC, plot no-E3, in front of Government ITI",
+      description: "PIN 415409",
+      link: "https://www.google.com/maps/place//@17.071247,74.2755799,17.04z/data=!4m6!1m5!3m4!2zMTfCsDA0JzE2LjQiTiA3NMKwMTYnMzEuMiJF!8m2!3d17.0712071!4d74.275335?entry=ttu&g_ep=EgoyMDI1MTAxNC4wIKXMDSoASAFQAw%3D%3D",
     },
     {
       icon: Clock,
       title: "Working Hours",
       content: "Monday - Saturday",
-      description: "9:00 AM - 7:00 PM"
-    }
+      description: "9:00 AM - 7:00 PM",
+    },
   ];
 
   return (
@@ -113,7 +114,8 @@ const handleSubmit = async (e) => {
         >
           <h2 className="text-4xl mb-4">Get In Touch</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to transform your space? Let's discuss your interior design project and bring your vision to life.
+            Ready to transform your space? Let's discuss your interior design
+            project and bring your vision to life.
           </p>
         </motion.div>
 
@@ -140,16 +142,15 @@ const handleSubmit = async (e) => {
                       viewport={{ once: true }}
                     >
                       <Label htmlFor="name">Full Name</Label>
-                     <Input
-  id="name"
-  name="name"
-  value={formData.name}
-  onChange={handleChange}
-  placeholder="Your full name"
-  required
-  readOnly={!!formData.name}   // 👈 disables editing if pre-filled
-/>
-
+                      <Input
+                        id="name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your full name"
+                        required
+                        readOnly={!!formData.name} // 👈 disables editing if pre-filled
+                      />
                     </motion.div>
                     <motion.div
                       className="space-y-2"
@@ -160,16 +161,15 @@ const handleSubmit = async (e) => {
                     >
                       <Label htmlFor="email">Email Address</Label>
                       <Input
-  id="email"
-  name="email"
-  type="email"
-  value={formData.email}
-  onChange={handleChange}
-  placeholder="your.email@example.com"
-  required
-  readOnly={!!formData.email}
-/>
-
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="your.email@example.com"
+                        required
+                        readOnly={!!formData.email}
+                      />
                     </motion.div>
                   </div>
 
@@ -234,7 +234,11 @@ const handleSubmit = async (e) => {
                     transition={{ duration: 0.4, delay: 0.6 }}
                     viewport={{ once: true }}
                   >
-                    <Button type="submit" size="lg" className="w-full hover:scale-105 transition-transform">
+                    <Button
+                      type="submit"
+                      size="lg"
+                      className="w-full hover:scale-105 transition-transform"
+                    >
                       <Send className="mr-2 w-5 h-5" />
                       Send Message
                     </Button>
@@ -276,8 +280,12 @@ const handleSubmit = async (e) => {
                       </motion.div>
                       <div>
                         <h4 className="text-lg mb-1">{info.title}</h4>
-                        <p className="text-muted-foreground mb-1">{info.content}</p>
-                        <p className="text-sm text-muted-foreground">{info.description}</p>
+                        <p className="text-muted-foreground mb-1">
+                          {info.content}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          {info.description}
+                        </p>
                       </div>
                     </motion.div>
                   );

@@ -2,14 +2,19 @@ import React, { useState } from 'react';
 import { Button } from './ui/button.jsx';
 import { Input } from './ui/input.jsx';
 import { Label } from './ui/label.jsx';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card.jsx';
-import { Eye, EyeOff, User, Mail, Lock, ArrowLeft } from 'lucide-react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from './ui/card.jsx';
+import { Eye, EyeOff, User, Mail, Lock } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 
-
-export default function Signup({ onToggleMode, onClose }) {
+export default function SignupPage() {
   const [formData, setFormData] = useState({
     username: '',
     email: '',
@@ -46,13 +51,10 @@ export default function Signup({ onToggleMode, onClose }) {
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('user', JSON.stringify(response.data.user));
 
-      setUser(response.data.user);
-
-
       setSuccess('Account created successfully!');
       setError('');
       toast.success('Account created successfully!');
-      onClose(); // Close the signup modal
+      navigate('/login'); // ✅ Redirect to login page after signup
     } catch (error) {
       setError(error.response?.data?.message || 'Signup failed');
       setSuccess('');
@@ -63,29 +65,20 @@ export default function Signup({ onToggleMode, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 grid place-items-center z-[9999]">
-
-      <Card className="w-full max-w-md">
+    <main className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+      <Card className="w-full max-w-md shadow-lg border border-gray-300">
         <CardHeader className="space-y-1">
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="text-2xl font-bold">Create Account</CardTitle>
-              <CardDescription>
-                Enter your details to create a new account
-              </CardDescription>
-            </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClose}
-              className="h-8 w-8 p-0"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </Button>
-          </div>
+          <CardTitle className="text-3xl font-bold text-center text-gray-900">
+            Create Account
+          </CardTitle>
+          <CardDescription className="text-center text-gray-600">
+            Enter your details to sign up
+          </CardDescription>
         </CardHeader>
+
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Username */}
             <div className="space-y-2">
               <Label htmlFor="username">Username</Label>
               <div className="relative">
@@ -103,6 +96,7 @@ export default function Signup({ onToggleMode, onClose }) {
               </div>
             </div>
 
+            {/* Email */}
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <div className="relative">
@@ -120,6 +114,7 @@ export default function Signup({ onToggleMode, onClose }) {
               </div>
             </div>
 
+            {/* Password */}
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <div className="relative">
@@ -141,39 +136,34 @@ export default function Signup({ onToggleMode, onClose }) {
                   className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </Button>
               </div>
             </div>
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={isLoading}
-            >
+            {/* Submit */}
+            <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? 'Creating Account...' : 'Create Account'}
             </Button>
           </form>
 
+          {/* Error / Success messages */}
           {error && <p className="mt-4 text-red-500 text-center">{error}</p>}
           {success && <p className="mt-4 text-green-500 text-center">{success}</p>}
 
+          {/* Redirect to login */}
           <div className="mt-4 text-center text-sm">
             <span className="text-muted-foreground">Already have an account? </span>
             <Button
               variant="link"
               className="p-0 h-auto font-normal"
-              onClick={()=> navigate('/login')}
+              onClick={() => navigate('/login')}
             >
               Sign in
             </Button>
           </div>
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 }

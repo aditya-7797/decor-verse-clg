@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Maximize2, Send } from 'lucide-react';
-import AdminNavigation from './Admin_Navigation';
 import { Button } from './ui/button';
+import Navigation from './Navigation';
 
 export default function CategoryDesigns() {
   const { category } = useParams();
@@ -34,7 +34,7 @@ export default function CategoryDesigns() {
 
   return (
     <div className="min-h-screen bg-background">
-      <AdminNavigation />
+      <Navigation />
       
       <main className="container mx-auto px-4 py-16">
         <motion.div

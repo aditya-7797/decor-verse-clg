@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-
 export default function AllContacts() {
   const [contacts, setContacts] = useState([]);
 
@@ -37,18 +36,35 @@ export default function AllContacts() {
                 className="border border-black rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 bg-gray-50"
               >
                 <h3 className="font-semibold text-xl mb-2">{c.name}</h3>
+
                 <p className="text-gray-700 mb-1">
-                  <span className="font-semibold">Email:</span> {c.email}
+                  <span className="font-semibold">Email:</span>{" "}
+                  <a
+                    href={`mailto:${c.email}`}
+                    className="text-blue-600 hover:underline"
+                  >
+                    {c.email}
+                  </a>
                 </p>
+
                 {c.phone && (
                   <p className="text-gray-700 mb-1">
-                    <span className="font-semibold">Phone:</span> {c.phone}
+                    <span className="font-semibold">Phone:</span>{" "}
+                    <a
+                      href={`tel:${c.phone}`}
+                      className="text-blue-600 hover:underline"
+                    >
+                      {c.phone}
+                    </a>
                   </p>
                 )}
+
                 <p className="text-gray-700 mb-1">
                   <span className="font-semibold">Subject:</span> {c.subject}
                 </p>
+
                 <p className="text-gray-800 italic mb-4">“{c.message}”</p>
+
                 <p className="text-sm text-gray-500">
                   {new Date(c.date).toLocaleString()}
                 </p>

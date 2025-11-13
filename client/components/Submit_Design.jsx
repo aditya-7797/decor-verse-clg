@@ -7,14 +7,46 @@ import { motion } from 'framer-motion';
 import AdminNavigation from './Admin_Navigation';
 
 const categories = [
-  'Living Room',
-  'Bedroom',
-  'Kitchen',
-  'Bathroom',
-  'Office',
-  'Outdoor',
-  'Kids Room',
-  'Dining Room'
+  {
+    name: 'Living Room',
+    image: 'https://images.unsplash.com/photo-1618220179428-22790b461013',
+    description: 'Modern living room designs',
+  },
+  {
+    name: 'Bedroom',
+    image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0',
+    description: 'Cozy bedroom interiors',
+  },
+  {
+    name: 'Kitchen',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c',
+    description: 'Stylish and functional kitchen layouts',
+  },
+  {
+    name: 'Bathroom',
+    image: 'https://images.unsplash.com/photo-1598300059973-1dff7b10c3e5',
+    description: 'Modern and clean bathroom designs',
+  },
+  {
+    name: 'Office',
+    image: 'https://images.unsplash.com/photo-1603791440384-56cd371ee9a7',
+    description: 'Ergonomic and productive office spaces',
+  },
+  {
+    name: 'Outdoor',
+    image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6',
+    description: 'Beautiful outdoor and garden setups',
+  },
+  {
+    name: 'Kids Room',
+    image: 'https://images.unsplash.com/photo-1600585154340-1b2a2f6de5f0',
+    description: 'Fun and colorful kids room designs',
+  },
+  {
+    name: 'Dining Room',
+    image: 'https://images.unsplash.com/photo-1598300059973-8b2eaf12b5a9',
+    description: 'Elegant dining room setups',
+  },
 ];
 
 export default function SubmitDesign() {
@@ -26,17 +58,16 @@ export default function SubmitDesign() {
     category: '',
   });
 
-   useEffect(() => {
+  useEffect(() => {
     const adminData = JSON.parse(localStorage.getItem('admin'));
     if (adminData) {
       setFormData(prev => ({
         ...prev,
         username: adminData.username || '',
-        email: adminData.email || ''
+        email: adminData.email || '',
       }));
     }
   }, []);
-
 
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -44,14 +75,14 @@ export default function SubmitDesign() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
-  const handleInputChange = (e) => {
+  const handleInputChange = e => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
-  const handleImageChange = (e) => {
+  const handleImageChange = e => {
     const file = e.target.files[0];
     if (file) {
       setImage(file);
@@ -59,7 +90,7 @@ export default function SubmitDesign() {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setLoading(true);
     setError('');
@@ -84,8 +115,8 @@ export default function SubmitDesign() {
 
       setSuccess(true);
       setFormData({
-        username: '',
-        email: '',
+        username: formData.username,
+        email: formData.email,
         designname: '',
         description: '',
         category: '',
@@ -101,7 +132,7 @@ export default function SubmitDesign() {
 
   return (
     <section className="py-20 bg-background">
-      <AdminNavigation/>
+      <AdminNavigation />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-12"
@@ -110,9 +141,6 @@ export default function SubmitDesign() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl font-bold mb-4">Submit Your Design</h2>
-          <p className="text-muted-foreground">
-            Share your creative vision with our community. Submit your interior design and inspire others.
-          </p>
         </motion.div>
 
         <motion.div
@@ -122,14 +150,18 @@ export default function SubmitDesign() {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           {success ? (
-            <motion.div 
+            <motion.div
               className="text-center py-12"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
             >
               <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
-              <h3 className="text-2xl font-semibold mb-2">Design Submitted Successfully!</h3>
-              <p className="text-muted-foreground mb-6">Thank you for sharing your design with us.</p>
+              <h3 className="text-2xl font-semibold mb-2">
+                Design Submitted Successfully!
+              </h3>
+              <p className="text-muted-foreground mb-6">
+                Thank you for sharing your design with us.
+              </p>
               <Button onClick={() => setSuccess(false)}>Submit Another Design</Button>
             </motion.div>
           ) : (
@@ -144,7 +176,6 @@ export default function SubmitDesign() {
                     required
                     readOnly
                     className="bg-gray-50"
-
                   />
                 </div>
                 <div>
@@ -155,8 +186,8 @@ export default function SubmitDesign() {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                     readOnly
-                                      className="bg-gray-50"
+                    readOnly
+                    className="bg-gray-50"
                   />
                 </div>
               </div>
@@ -181,9 +212,9 @@ export default function SubmitDesign() {
                   required
                 >
                   <option value="">Select a category</option>
-                  {categories.map((category) => (
-                    <option key={category} value={category}>
-                      {category}
+                  {categories.map(category => (
+                    <option key={category.name} value={category.name}>
+                      {category.name}
                     </option>
                   ))}
                 </select>
@@ -258,11 +289,7 @@ export default function SubmitDesign() {
                 </div>
               )}
 
-              <Button
-                type="submit"
-                className="w-full"
-                disabled={loading}
-              >
+              <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? 'Submitting...' : 'Submit Design'}
               </Button>
             </form>

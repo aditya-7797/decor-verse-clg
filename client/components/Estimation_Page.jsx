@@ -15,7 +15,6 @@ export default function CalculateEstimate() {
       </main>
 
       {/* Footer */}
-      <Footer />
     </div>
   );
 }

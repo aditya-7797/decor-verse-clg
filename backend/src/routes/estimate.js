@@ -8,6 +8,18 @@ const router = express.Router();
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
+// GET all estimates (Admin View)
+router.get("/", async (req, res) => {
+  try {
+    const estimates = await Estimate.find().sort({ date: -1 });
+    res.status(200).json(estimates);
+  } catch (error) {
+    console.error("Error fetching estimates:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+
 // POST route to submit estimate data + images
 router.post("/", upload.array("referenceImages", 5), async (req, res) => {
   try {

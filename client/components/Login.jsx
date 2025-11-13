@@ -2,13 +2,19 @@ import React, { useState } from 'react';
 import { Button } from './ui/button.jsx';
 import { Input } from './ui/input.jsx';
 import { Label } from './ui/label.jsx';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card.jsx';
-import { Eye, EyeOff, Mail, Lock, ArrowLeft } from 'lucide-react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from './ui/card.jsx';
+import { Eye, EyeOff, Mail, Lock } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 
-export default function Login({ onToggleMode, onClose, onForgotPassword }) {
+export default function LoginPage() {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -41,7 +47,7 @@ export default function Login({ onToggleMode, onClose, onForgotPassword }) {
       setSuccess('Login successful!');
       setError('');
       toast.success('Login successful!');
-      onClose(); // Close the login modal
+      navigate('/'); // ✅ redirect to dashboard after login
     } catch (error) {
       setError(error.response?.data?.message || 'Login failed');
       setSuccess('');
@@ -69,27 +75,17 @@ export default function Login({ onToggleMode, onClose, onForgotPassword }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 grid place-items-center z-[9999]">
-
-      <Card className="w-full max-w-md">
+    <main className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+      <Card className="w-full max-w-md shadow-lg border border-gray-300">
         <CardHeader className="space-y-1">
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="text-2xl font-bold">Welcome Back</CardTitle>
-              <CardDescription>
-                Enter your credentials to sign in to your account
-              </CardDescription>
-            </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClose}
-              className="h-8 w-8 p-0"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </Button>
-          </div>
+          <CardTitle className="text-3xl font-bold text-center text-gray-900">
+            Welcome Back
+          </CardTitle>
+          <CardDescription className="text-center text-gray-600">
+            Enter your credentials to sign in
+          </CardDescription>
         </CardHeader>
+
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
@@ -130,20 +126,12 @@ export default function Login({ onToggleMode, onClose, onForgotPassword }) {
                   className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </Button>
               </div>
             </div>
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={isLoading}
-            >
+            <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? 'Signing In...' : 'Sign In'}
             </Button>
           </form>
@@ -166,13 +154,13 @@ export default function Login({ onToggleMode, onClose, onForgotPassword }) {
             <Button
               variant="link"
               className="p-0 h-auto font-normal"
-              onClick={()=> navigate('/signup')}
+              onClick={() => navigate('/signup')}
             >
               Sign up
             </Button>
           </div>
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 }
